@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Une surprise pour toi...</title>
+    <style>
+        body { 
+            /* Ton image de fond avec un léger filtre sombre pour faire ressortir la lettre */
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('fond.jpg');
+            background-size: cover;          
+            background-position: center;     
+            background-repeat: no-repeat;    
+            background-attachment: fixed;    
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0;
+            font-family: 'Arial', sans-serif; 
+        }
+        
+        .envelope { 
+            width: 300px; 
+            height: 200px; 
+            background: #d4af37; 
+            position: relative; 
+            cursor: pointer; 
+            transition: 0.5s; 
+            border-radius: 5px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Le rabat de l'enveloppe */
+        .envelope::before { 
+            content: ""; 
+            position: absolute; 
+            border-left: 150px solid transparent; 
+            border-right: 150px solid transparent; 
+            border-top: 100px solid #c5a028; 
+            top: 0; 
+            z-index: 2; 
+        }
+        
+        /* La lettre */
+        .letter { 
+            position: absolute; 
+            width: 260px; 
+            height: 180px; 
+            background: white; 
+            top: 10px; 
+            left: 20px; 
+            transition: 0.5s; 
+            padding: 20px; 
+            box-sizing: border-box;
+            z-index: 1; /* Reste cachée sous le rabat au début */
+            box-shadow: 0 0 10px rgba(0,0,0,0.2); 
+            border-radius: 2px;
+        }
+        
+        /* Ce qui se passe quand on clique (ouverture) */
+        .open .letter { 
+            transform: translateY(-130px); 
+            z-index: 3; /* La lettre passe par-dessus pour être lue */
+        }
+        .open { 
+            transform: translateY(40px); 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope" onclick="this.classList.toggle('open')">
+        <div class="letter">
+            <h3 style="margin-top: 0; color: #333;">Joyeux Anniversaire !</h3>
+            <p style="font-size: 14px; color: #555; line-height: 1.5;">
+                Ici, tu insères ton texte personnalisé.<br><br>
+                Que cette année soit remplie de succès et de bonheur.<br><br>
+                <strong>King Alex</strong>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
